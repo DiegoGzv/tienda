@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Factura</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="factura-container">
+
+    <h1>🧾 Factura de Compra</h1>
+
+    <p><strong>Fecha:</strong> <span th:text="${#dates.format(#dates.createNow(), 'dd/MM/yyyy HH:mm')}"></span></p>
+
+    <table class="tabla-factura">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="p : ${productos}">
+                <td th:text="${p.nombre}"></td>
+                <td>$ <span th:text="${p.precio}"></span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 class="total">
+        Total: $ <span th:text="${total}"></span>
+    </h2>
+
+    <div class="acciones">
+        <a href="/"><button>⬅ Volver a la tienda</button></a>
+        <a href="/limpiar"><button>🧹 Nueva compra</button></a>
+    </div>
+
+</div>
+
+</body>
+</html>
